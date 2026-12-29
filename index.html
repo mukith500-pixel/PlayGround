@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101114" />
+  <title>LAST LIGHT — Endless Survival</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="view" aria-label="3D zombie survival game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>LAST <b>LIGHT</b></span></div>
+      <div class="live-state"><i></i> SURVIVE THE NIGHT</div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+    <section class="hud" id="hud" hidden>
+      <div class="round-card"><span class="eyebrow">NIGHT</span><strong id="round">01</strong><span id="wave-state">THE DEAD ARE RISING</span></div>
+      <div class="status-row">
+        <div class="status-block health-block"><span class="eyebrow">VITALS</span><div class="bar"><i id="health-fill"></i></div><b id="health">100</b></div>
+        <div class="status-block score-block"><span class="eyebrow">SALVAGE</span><b id="score">000000</b></div>
+      </div>
+      <div class="ammo-card"><div><span class="eyebrow">SERVICE PISTOL</span><span class="ammo-icon">▰</span></div><strong><span id="ammo">12</span><i>/</i><small id="reserve">∞</small></strong><span class="reload-hint" id="reload-hint">R — RELOAD</span></div>
+      <div class="kill-count"><span class="eyebrow">ELIMINATED</span><b id="kills">0</b></div>
+      <div class="hitmarker" id="hitmarker">✕</div>
+      <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+      <div class="damage-flash" id="damage-flash"></div>
+      <div class="center-message" id="center-message"></div>
+      <div class="controls-hint" id="controls-hint"><kbd>W A S D</kbd> MOVE <span>•</span> <kbd>MOUSE</kbd> AIM <span>•</span> <kbd>CLICK</kbd> FIRE <span>•</span> <kbd>R</kbd> RELOAD <span>•</span> <kbd>ESC</kbd> PAUSE</div>
+      <div class="mobile-controls" id="mobile-controls">
+        <div class="pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div>
+        <button id="mobile-fire" class="fire-button">FIRE</button>
+        <button id="mobile-reload" class="mobile-reload">↻</button>
+      </div>
+    </section>
+    <section class="overlay" id="start-screen">
+      <div class="overlay-content">
+        <div class="chapter">A BLACKWATER OUTBREAK</div>
+        <h1>LAST<br><em>LIGHT</em></h1>
+        <p class="tagline">THE NIGHT DOESN’T END.<br><b>NEITHER DO THEY.</b></p>
+        <div class="rule"></div>
+        <p class="intro">One sidearm. An endless tide.<br>How long can you hold the line?</p>
+        <button class="primary-button" id="start-button"><span>ENTER THE NIGHT</span><b>↗</b></button>
+        <div class="key-note">WASD MOVE <span>·</span> MOUSE AIM <span>·</span> CLICK FIRE</div>
+      </div>
+      <div class="overlay-foot"><span>ENDLESS SURVIVAL</span><span>01 — BLACKWATER DISTRICT</span></div>
+    </section>
+    <section class="overlay pause-screen" id="pause-screen" hidden>
+      <div class="small-panel"><div class="chapter">CATCH YOUR BREATH</div><h2>PAUSED</h2><p>The dead are still out there.</p><button class="primary-button" id="resume-button"><span>BACK TO IT</span><b>↗</b></button><button class="text-button" id="quit-button">RETURN TO TITLE</button></div>
+    </section>
+    <section class="overlay gameover-screen" id="gameover-screen" hidden>
+      <div class="small-panel"><div class="chapter">THE NIGHT CLAIMS ANOTHER</div><h2>OVERrun<span>.</span></h2><p>You held the line through <b id="final-round">1</b> night(s).</p><div class="final-stats"><div><span>ELIMINATED</span><b id="final-kills">0</b></div><div><span>SALVAGE</span><b id="final-score">0</b></div></div><button class="primary-button" id="restart-button"><span>TRY AGAIN</span><b>↗</b></button></div>
+    </section>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
